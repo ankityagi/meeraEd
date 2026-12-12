@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meera's Learning Garden</title>
+<meta name="claude:search" content="A Maths and English practice site for a 7-year-old in a Singapore primary school, drawn as a garden where each topic is a flower that blooms as stars are earned. Primary 1 review and Primary 2 work, picture questions, read-aloud, spelling tests, short stories, Beat the clock rounds, a Fix-it list and a parent report. Similar to a kids' quiz or learning game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: a warm, cheerful helper for a 7-year-old; short sentences, lots of praise, never a scolding.
+   IDEA: a garden. Two flower beds, Maths and English. Every topic is a flower that grows from a seed to a full bloom as stars are earned.
+   PICTURE: the garden on the home screen, its flowers opening up.
+   COLOUR and TYPE: soft sky and grass, coral for Maths, teal for English, sunflower yellow for stars; Lexend, set large.
+   LAYOUT: garden first, then the two beds; questions sit in one big card with the picture on top and big buttons to tap. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4faf3,#0f1a14);--card:light-dark(#ffffff,#17251d);--ink:light-dark(#1d3328,#e8f3ec);--muted:light-dark(#587062,#a7bdb0);
+  --line:light-dark(#d9e8dc,#2b3f33);--soft:light-dark(#eaf4ec,#1f3127);--sky:light-dark(#e6f4fb,#13232c);--grass:light-dark(#9fd38a,#2f5a35);--soil:light-dark(#b98b5e,#5b4330);
+  --coral:light-dark(#e2553f,#ff8a73);--teal:light-dark(#0f8a86,#3fd0c8);--sun:light-dark(#f2a900,#ffcc4d);--leaf:light-dark(#3f9a4b,#6fcf7b);
+  --good:light-dark(#e2f6e7,#173a24);--bad:light-dark(#fdebe7,#3f211b);--goodink:light-dark(#156b30,#86e3a2);--badink:light-dark(#b3321d,#ffa594);
+  --r:20px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:10px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-weight:700;font-size:1.2rem;text-align:left}
+.brand .logo{font-size:1.8rem;line-height:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.9rem;white-space:nowrap}
+.chip b{font-weight:600}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:1rem}
+nav.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:700}
+h2{font-size:1.45rem;line-height:1.15;margin:28px 0 12px;font-weight:600}
+h3{font-size:1.15rem;margin:0 0 4px;font-weight:600}
+p{margin:0 0 10px}
+small,.muted{color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px)}
+.hero .garden{width:100%;height:auto;display:block;border-radius:18px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--soft);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:1.5rem;line-height:1.1}
+.stat span{font-size:.8rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:.95rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.beds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.bcard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;border-top:10px solid var(--c)}
+.bcard .bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0 6px}
+.bcard .bar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.bcard .em{font-size:1.8rem}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.tile{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.tile .em{font-size:1.6rem}
+.c-maths{--c:var(--coral)}.c-english{--c:var(--teal)}.c-mix{--c:var(--sun)}
+/* a bed (subject) page */
+.plots{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.plot{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;border-left:8px solid var(--c)}
+.plot .ph{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.plot .ic{font-size:2rem;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:16px;background:var(--soft)}
+.plot .bloom{margin-left:auto;font-size:1.5rem}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin-left:6px;vertical-align:3px}
+.lvls{display:grid;gap:8px;margin-top:10px}
+.lvl{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:54px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--soft);text-align:left}
+.lvl small{display:block;font-size:.78rem}
+.lvl .st{color:var(--sun);letter-spacing:2px;font-size:1.1rem;white-space:nowrap}
+.lvl[disabled]{opacity:.5}
+.note{font-size:.95rem;color:var(--muted);background:var(--soft);border-radius:14px;padding:10px 14px;margin:10px 0 16px}
+/* play */
+.play{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.play.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.ctx{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;max-height:72vh;overflow:auto}
+.play.two .ctx{position:sticky;top:12px}
+.ctx h5{margin:0 0 8px;font-size:1.15rem}
+.story{font-size:1.15rem;line-height:1.75}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;border-top:8px solid var(--c)}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.prog{height:10px;background:var(--soft);border-radius:8px;overflow:hidden;margin:4px 0 16px}.prog i{display:block;height:100%;background:var(--c)}
+.qtop{display:flex;gap:10px;align-items:flex-start}
+.qp{font-size:1.3rem;line-height:1.45;margin-bottom:14px;flex:1}
+.say{flex:none;width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--soft);font-size:1.4rem;display:grid;place-items:center}
+.say.on{border-color:var(--c);animation:sayp 1s ease-in-out infinite}
+@keyframes sayp{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.say.on{animation:none}}
+.qfig{margin:0 0 14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.choices{display:grid;gap:10px}
+.choices.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices.marks4{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice{display:flex;gap:12px;align-items:center;text-align:left;min-height:62px;padding:10px 16px;border-radius:16px;border:3px solid var(--line);background:var(--card);font-size:1.2rem}
+.choice.huge{justify-content:center;font-size:2.2rem;font-weight:700}
+.choice .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:.85rem;font-weight:600}
+.choice.huge .k{display:none}
+.choice.sel{border-color:var(--c);background:var(--soft)}
+.choice.right{border-color:var(--goodink);background:var(--good)}
+.choice.wrong{border-color:var(--badink);background:var(--bad)}
+.ans{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ans input{flex:1 1 200px;max-width:320px;min-height:62px;font-size:1.6rem;font-weight:600;padding:8px 14px;border-radius:16px;border:3px solid var(--line);background:var(--bg)}
+.ans .u{font-weight:600;font-size:1.3rem}
+.fb{margin-top:14px;border-radius:16px;padding:12px 16px;font-size:1.05rem}
+.fb.ok{background:var(--good);color:var(--goodink)}
+.fb.no{background:var(--bad);color:var(--badink)}
+.fb .ex{color:var(--ink);margin-top:6px}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--c);color:transparent}
+.gapword{font-weight:700;letter-spacing:.1em;white-space:nowrap}
+.sent{font-weight:600}
+.chipsw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chipsw span{background:var(--soft);border:2px dashed var(--line);border-radius:10px;padding:4px 10px;font-weight:600}
+.emo{font-size:clamp(4rem,14vw,6rem);line-height:1.1;text-align:center}
+/* maths pictures */
+.fig{display:block;max-width:100%}
+.pics{display:grid;gap:4px;justify-items:center;font-size:clamp(1.5rem,5.5vw,2.1rem);line-height:1.15}
+.prow{letter-spacing:.06em;white-space:nowrap}
+.line,.groups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end}
+.grp{border:2px dashed var(--line);border-radius:14px;padding:6px 10px;font-size:1.6rem;line-height:1.2;text-align:center;max-width:9em}
+.sz{display:inline-block;line-height:1}.s1{font-size:1.3rem}.s2{font-size:2.2rem}.s3{font-size:3.2rem}
+.qm{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border:3px dashed var(--c);border-radius:12px;font-weight:700;color:var(--c);font-size:1.6rem}
+.clock{width:190px;height:190px}
+.clock .face{fill:var(--card);stroke:var(--ink);stroke-width:3}
+.clock .cn{fill:var(--ink);font-size:11px;font-weight:600;text-anchor:middle;font-family:Lexend,sans-serif}
+.clock .tk{stroke:var(--muted);stroke-width:1}.clock .tk.big{stroke:var(--ink);stroke-width:2}
+.clock .hh{stroke:var(--coral);stroke-width:5;stroke-linecap:round}.clock .mh{stroke:var(--ink);stroke-width:3;stroke-linecap:round}.clock .cpin{fill:var(--ink)}
+.cash{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.coin{display:inline-grid;place-items:center;border-radius:50%;font-weight:700;font-size:.85rem;border:3px solid #9b7b2c;background:#e9c86a;color:#3a2c05;width:46px;height:46px}
+.coin.c5{width:36px;height:36px;background:#e8d9a8;border-color:#a59055}.coin.c10{width:40px;height:40px;background:#e8d9a8;border-color:#a59055}.coin.c20{width:44px;height:44px;background:#e8d9a8;border-color:#a59055}.coin.c50{width:50px;height:50px;background:#e8d9a8;border-color:#a59055}.coin.c100{width:52px;height:52px}
+.cash .note{display:inline-grid;place-items:center;min-width:92px;height:46px;border-radius:8px;font-weight:700;color:#14301f;border:2px solid #2d6a3f;margin:0;padding:0 8px;font-size:1rem}
+.note.n2{background:#c9a7e8;border-color:#6b3f99;color:#2a0f45}.note.n5{background:#9fd8a4}.note.n10{background:#f0a6a6;border-color:#9a3434;color:#3d0c0c}.note.n50{background:#9cc7ef;border-color:#2c5f8f;color:#0b2540}.note.n100{background:#e8c79a;border-color:#8a5d22;color:#3a2405}
+.shop{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.shop span{display:inline-flex;flex-direction:column;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px;font-size:2rem;line-height:1.1}
+.shop span small{font-size:.9rem;font-weight:600;color:var(--ink)}
+.sh{fill:var(--coral);stroke:var(--ink);stroke-width:2}.un{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.shp{fill:color-mix(in srgb,var(--teal) 35%,var(--card));stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.fig .t{fill:var(--ink);font-family:Lexend,sans-serif;font-size:12px}.fig .s{stroke:var(--ink);stroke-width:2;fill:none}.fig .dash{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3;fill:none}
+.rib{fill:var(--coral)}.rul{fill:light-dark(#fff3c4,#3b3518);stroke:var(--ink);stroke-width:1.5}.rn{fill:var(--ink);font-size:9px;text-anchor:middle;font-family:Lexend,sans-serif}.fig .tk{stroke:var(--ink);stroke-width:1}
+.fig.wide{width:100%;max-width:520px;height:auto}
+table.pg{border-collapse:collapse;margin:0 auto;font-size:1rem}
+table.pg td,table.pg th{padding:4px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.pg td{font-size:1.5rem;letter-spacing:.08em;white-space:nowrap}
+table.pg caption{caption-side:bottom;padding-top:8px;font-size:.95rem;color:var(--muted)}
+.cap{font-size:.95rem;color:var(--muted);text-align:center;margin-top:6px}
+.big{font-size:clamp(2.6rem,9vw,4rem);font-weight:700;line-height:1}
+.starsbig{font-size:2.6rem;color:var(--sun);letter-spacing:6px}
+.cheer{font-size:3.4rem;line-height:1}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:500}
+.bars{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:.95rem}
+.brow .t{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.brow .t i{display:block;height:100%;background:var(--c)}
+.brow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;border-top:8px solid var(--c)}
+.sbox .em{font-size:2rem}
+.check{display:flex;gap:10px;align-items:center;margin:8px 0}.check input{width:24px;height:24px}
+footer{margin-top:36px;font-size:.85rem;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:4px 2px;color:var(--teal);font-weight:600;text-decoration:underline;min-height:32px}
+.modal{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:grid;place-items:center;z-index:8;padding:16px}
+.sheet{background:var(--card);border-radius:20px;padding:20px;max-width:380px;width:100%;border:1px solid var(--line)}
+.sheet h2{margin-top:0}
+.pin{width:100%;min-height:52px;font-size:1.2rem;letter-spacing:4px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);margin:6px 0}
+.err{color:var(--badink)}
+.ptabs{display:flex;gap:6px;margin:6px 0 16px}
+.ptabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.ptabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.txt{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin:4px 0 10px;font-size:1rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;font-size:1rem}
+.panel h2{margin-top:0;font-size:1.2rem}
+textarea{width:100%;font-size:1rem;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);resize:vertical}
+table.rep{width:100%;border-collapse:collapse;font-size:.92rem}
+table.rep th,table.rep td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.rep td.n,table.rep th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.msg.good{color:var(--goodink)}.msg.bad{color:var(--badink)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:1rem;z-index:9;max-width:calc(100vw - 32px)}
+.timer{font-size:1.3rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .garden{order:-1}.play.two{grid-template-columns:minmax(0,1fr)}.play.two .ctx{position:static;max-height:none}}
+@media (max-width:700px){.beds,.tiles,.grid2{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4em}.choices.grid{grid-template-columns:minmax(0,1fr)}.choices.grid.short{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="brand" data-go="home" aria-label="Home"><span class="logo" aria-hidden="true">🌻</span><span>Meera's Learning Garden</span></button>
+    <div class="chips" id="chips"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="app"><p>Loading…</p></main>
+  <footer>Practice follows the MOE primary syllabuses for Maths (2021) and English, at Primary 1 and Primary 2. Chinese, Malay and Tamil are not on this site. Progress is kept in this browser, and once a grown-up sets it up, in the online progress log too. <button class="linkbtn" data-act="parent">Grown-ups</button></footer>
+</div>
+<script src="math.js"></script>
+<script src="english.js"></script>
+<script src="mq-sync.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const KEY = 'meera-v1';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const dkey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const today = () => dkey(new Date());
+const frHTML = (a, b) => `<span class="fr" style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1;margin:0 2px;font-size:.85em"><sup style="border-bottom:2px solid currentColor;padding:0 2px 1px">${a}</sup><sub style="padding-top:1px">${b}</sub></span>`;
+const pretty = s => String(s).replace(/(^|[^\d:.])(\d{1,2})\/(\d{1,2})(?![\d])/g, (m, pre, a, b) => pre + frHTML(a, b));
+const strip = h => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* ---------- saved progress ---------- */
+const blank = () => ({ v: 1, stars: {}, best: {}, stats: {}, days: {}, review: [], hist: [], xp: 0, sprint: {}, goal: 15, autoRead: false, rate: 0.9 });
+let S = blank();
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.v === 1) S = Object.assign(blank(), x); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const day = () => (S.days[today()] = S.days[today()] || { secs: 0, marks: 0, total: 0, sets: 0 });
+const streak = () => { let n = 0; const d = new Date(); if (!(S.days[today()] && S.days[today()].sets)) d.setDate(d.getDate() - 1);
+  for (;;) { const k = dkey(d); if (S.days[k] && S.days[k].sets) { n++; d.setDate(d.getDate() - 1); } else return n; } };
+
+/* ---------- reading aloud ---------- */
+const TTS = 'speechSynthesis' in window;
+let VOICE = null;
+function pickVoice() { if (!TTS) return; const vs = speechSynthesis.getVoices(); if (!vs.length) return;
+  const by = l => vs.filter(v => v.lang && v.lang.replace('_', '-').toLowerCase().startsWith(l));
+  const nice = a => a.find(v => /natural|enhanced|premium|google/i.test(v.name)) || a[0];
+  VOICE = nice(by('en-sg')) || nice(by('en-gb')) || nice(by('en-au')) || nice(by('en-in')) || nice(by('en')) || null; }
+if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+const DEN = { 2: 'half', 3: 'third', 4: 'quarter', 5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth', 9: 'ninth', 10: 'tenth', 11: 'eleventh', 12: 'twelfth' };
+function sayable(t) {
+  return strip(t).replace(/_{2,}/g, ' blank ').replace(/\$(\d+)\.(\d{2})/g, (m, d, c) => `${d} dollars ${+c ? +c + ' cents' : ''}`).replace(/\$(\d+)/g, '$1 dollars').replace(/(\d+)¢/g, '$1 cents')
+    .replace(/(\d+)\/(\d+)/g, (m, a, b) => DEN[b] ? `${a} ${DEN[b]}${+a > 1 ? (b === '2' ? 'ves' : 's') : ''}`.replace('halfs', 'halves').replace('halfves', 'halves') : `${a} over ${b}`)
+    .replace(/×/g, ' times ').replace(/÷/g, ' divided by ').replace(/−/g, ' minus ').replace(/\+/g, ' plus ').replace(/=/g, ' equals ').replace(/(^|\s)\?(\s|$)/g, ' what ').replace(/\bh\b/g, 'hours').replace(/\bmin\b/g, 'minutes').replace(/\bkg\b/g, 'kilograms').replace(/\bcm\b/g, 'centimetres').replace(/(\d) ?l\b/g, '$1 litres').replace(/(\d) ?g\b/g, '$1 grams').replace(/(\d) ?m\b/g, '$1 metres')
+    .replace(/[🔊➕✖️]/gu, '').replace(/\s+/g, ' ').trim();
+}
+function speak(text, btn) {
+  if (!TTS) { toast('This browser cannot read aloud. Ask a grown-up to read it.'); return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); if (VOICE) u.voice = VOICE; u.lang = VOICE ? VOICE.lang : 'en-GB'; u.rate = S.rate || 0.9; u.pitch = 1.05;
+  if (btn) { btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
+  speechSynthesis.speak(u);
+}
+function qSpeech(q) {
+  if (q.sayWord && q.t === 'text') return `Spell the word: ${q.say}. ${q.say}.`;
+  let t = q.say ? sayable(q.say) : sayable(q.p);
+  if (q.t === 'mcq' && !q.sayWord && q.choices.every(c => strip(c).length < 40)) { const cs = q.choices.map(c => sayable(c)); if (cs.every(Boolean)) t += ' Is it ' + cs.slice(0, -1).join(', ') + ', or ' + cs[cs.length - 1] + '?'; }
+  return t;
+}
+
+/* ---------- subjects ---------- */
+const SUBJ = [window.KQ_MATH, window.KQ_ENG];
+const sub = id => SUBJ.find(s => s.id === id);
+function mathSet(st, L) {
+  const out = [], seen = new Set(); let tries = 0;
+  while (out.length < L.n && tries++ < 120) { const q = st.gen(L.d); if (seen.has(q.p + (q.fig || ''))) continue; seen.add(q.p + (q.fig || ''));
+    const base = { p: q.p, fig: q.fig || '', marks: L.marks, ex: q.ex, as: q.as, id: 'm:' + st.id + ':' + strip(q.p).slice(0, 70) + '|' + q.as };
+    if (L.mcq || q.mcq) { const opts = shuffle([q.as, ...shuffle(q.wrong).slice(0, 3)]); out.push(Object.assign(base, { t: 'mcq', choices: opts.map(pretty), ans: opts.indexOf(q.as) })); }
+    else out.push(Object.assign(base, { t: 'num', a: q.a, tol: q.tol, unit: q.unit, unitBefore: q.unitBefore })); }
+  return out;
+}
+function levelsOf(s, st) { if (s.id === 'maths') return s.levels.map(L => Object.assign({}, L, { make: () => mathSet(st, L) })); return st.levels; }
+const lkey = (s, st, i) => `${s.id}.${st.id}.${i}`;
+const starsOf = k => S.stars[k] || 0;
+const unlocked = (s, st, i) => i === 0 || starsOf(lkey(s, st, i - 1)) > 0;
+const stationStars = (s, st) => levelsOf(s, st).reduce((n, L, i) => n + starsOf(lkey(s, st, i)), 0);
+const stationMax = (s, st) => levelsOf(s, st).length * 3;
+const subjProgress = s => { let got = 0, max = 0; s.stations.forEach(st => { max += stationMax(s, st); got += stationStars(s, st); }); return max ? got / max : 0; };
+const totalStars = () => Object.values(S.stars).reduce((a, b) => a + b, 0);
+const acc = k => { const x = S.stats[k]; return x && x.n ? x.r / x.n : null; };
+const growth = (s, st) => { const g = stationStars(s, st), m = stationMax(s, st); return g === 0 ? 0 : g >= m ? 3 : g >= m / 2 ? 2 : 1; };
+const BLOOM = ['🌰', '🌱', '🌷', '🌸'];
+
+/* ---------- top bar ---------- */
+function chips() {
+  const d = S.days[today()] || { secs: 0 }; const mins = Math.round(d.secs / 60);
+  $('#chips').innerHTML = `<span class="chip" title="Stars"><b>${totalStars()}</b> ⭐</span><span class="chip" title="Days in a row"><b>${streak()}</b> day streak</span><span class="chip" title="Minutes today"><b>${mins}</b>/${S.goal} min</span>`;
+  const h = location.hash.slice(1) || 'home';
+  $('#tabs').innerHTML = [['home', 'Garden'], ['maths', 'Maths'], ['english', 'English'], ['clock', 'Beat the clock'], ['progress', 'My stars']].map(([k, t]) => `<a href="#${k}" class="${h === k ? 'on' : ''}">${t}</a>`).join('');
+}
+
+/* ---------- home: the garden ---------- */
+function flower(x, y, g, col, label, href) {
+  let f = '';
+  if (g === 0) f = `<ellipse cx="${x}" cy="${y + 4}" rx="13" ry="6" fill="var(--soil)"/><ellipse cx="${x}" cy="${y}" rx="4" ry="5" fill="#8a5a2b"/>`;
+  else {
+    const h = g === 1 ? 22 : g === 2 ? 40 : 50, top = y - h;
+    f = `<ellipse cx="${x}" cy="${y + 4}" rx="13" ry="6" fill="var(--soil)"/><path d="M${x} ${y} V${top}" stroke="var(--leaf)" stroke-width="4" stroke-linecap="round"/><path d="M${x} ${y - h * 0.45} q-12 -4 -14 -14 q12 2 14 14" fill="var(--leaf)"/>`;
+    if (g === 1) f += `<path d="M${x} ${top} q-7 -4 -4 -12 q4 -2 4 3 q0 -5 4 -3 q3 8 -4 12" fill="var(--leaf)"/>`;
+    else { const r = g === 3 ? 10 : 8, n = g === 3 ? 8 : 6; for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n; f += `<circle cx="${(x + Math.cos(a) * r).toFixed(1)}" cy="${(top + Math.sin(a) * r).toFixed(1)}" r="${g === 3 ? 7 : 6}" fill="${col}"/>`; } f += `<circle cx="${x}" cy="${top}" r="${g === 3 ? 7 : 6}" fill="var(--sun)"/>`;
+      if (g === 3) f += `<text x="${x + 16}" y="${top - 12}" font-size="12">✨</text>`; }
+  }
+  return `<a href="${href}" aria-label="${esc(label)}"><g><title>${esc(label)}</title>${f}</g></a>`;
+}
+function gardenSVG() {
+  const col = { maths: 'var(--coral)', english: 'var(--teal)' };
+  let out = `<rect x="0" y="0" width="600" height="300" fill="var(--sky)"/><circle cx="548" cy="44" r="24" fill="var(--sun)"/><rect x="0" y="170" width="600" height="130" fill="var(--grass)"/>`;
+  out += `<path d="M30 40 q10 -12 22 0 q10 -10 20 2 q8 10 -6 12 h-34 q-12 -4 -2 -14z" fill="var(--card)" opacity=".9"/><path d="M380 30 q10 -12 22 0 q10 -10 20 2 q8 10 -6 12 h-34 q-12 -4 -2 -14z" fill="var(--card)" opacity=".9"/>`;
+  [['maths', 160], ['english', 270]].forEach(([id, y]) => { const s = sub(id), n = s.stations.length;
+    out += `<rect x="14" y="${y - 6}" width="572" height="20" rx="10" fill="var(--soil)" opacity=".55"/><text x="20" y="${y - 72}" font-size="15" font-weight="600" fill="${col[id]}" font-family="Lexend,sans-serif" paint-order="stroke" stroke="var(--card)" stroke-width="3">${s.name} bed · ${Math.round(subjProgress(s) * 100)}%</text>`;
+    s.stations.forEach((st, i) => { const x = Math.round(50 + i * (500 / Math.max(1, n - 1))); out += flower(x, y, growth(s, st), col[id], `${s.name}: ${st.name}`, `#${id}`); }); });
+  return `<svg class="garden" viewBox="0 0 600 300" role="img" aria-label="A garden with a Maths bed and an English bed. Each flower is a topic and grows as stars are earned.">${out}</svg>`;
+}
+function hello() { const h = new Date().getHours(); return h < 12 ? 'Good morning, Meera!' : h < 18 ? 'Good afternoon, Meera!' : 'Good evening, Meera!'; }
+function home() {
+  const d = S.days[today()] || { secs: 0, marks: 0, total: 0 };
+  const fix = S.review.length;
+  app.innerHTML = `
+  <section class="hero">
+    <div>
+      <h1>${hello()}</h1>
+      <p class="muted">Earn stars to make your garden grow. Every topic starts as a seed 🌰 and blooms into a flower 🌸.</p>
+      <div class="stats"><div class="stat"><b>${Math.round(d.secs / 60)}</b><span>minutes today</span></div><div class="stat"><b>${d.total ? Math.round(d.marks / d.total * 100) + '%' : '–'}</b><span>right today</span></div><div class="stat"><b>${streak()}</b><span>day streak</span></div></div>
+      <div class="row"><button class="btn main" data-act="mix">Today's mix · 10 questions</button><button class="btn" data-act="fix" ${fix ? '' : 'disabled'}>Fix-it list (${fix})</button></div>
+    </div>
+    ${gardenSVG()}
+  </section>
+  <div class="beds">${SUBJ.map(s => `<a class="bcard c-${s.id}" href="#${s.id}"><span class="em" aria-hidden="true">${s.icon}</span><h3>${s.name}</h3><small>${s.stations.length} flowers to grow</small><div class="bar"><i style="width:${Math.round(subjProgress(s) * 100)}%"></i></div><small>${s.stations.filter(st => stationStars(s, st) > 0).length} growing · ${s.stations.reduce((n, st) => n + stationStars(s, st), 0)} stars</small></a>`).join('')}</div>
+  <div class="tiles">
+    <a class="tile" href="#clock"><span class="em" aria-hidden="true">⏱️</span><h3>Beat the clock</h3><small>Two-minute rounds: number bonds and times tables.</small></a>
+    <a class="tile" href="#progress"><span class="em" aria-hidden="true">⭐</span><h3>My stars</h3><small>See what you are great at and what to practise next.</small></a>
+    <button class="tile" style="text-align:left;font:inherit;cursor:pointer" data-act="readtoggle"><span class="em" aria-hidden="true">🔊</span><h3>Read to me: ${S.autoRead ? 'on' : 'off'}</h3><small>${S.autoRead ? 'Questions are read out as they appear. Tap to turn it off.' : 'Tap to have every question read out. You can always tap 🔊 on a question.'}</small></button>
+  </div>`;
+}
+
+/* ---------- a bed (subject) page ---------- */
+function bedPage(id) {
+  const s = sub(id);
+  app.innerHTML = `<h1 class="c-${s.id}" style="color:var(--c)">${s.icon} ${s.name}</h1><p class="note">${s.note} Get a star on a level to open the next one.</p>
+  <div class="plots c-${s.id}">${s.stations.map(st => { const L = levelsOf(s, st);
+    return `<section class="plot"><div class="ph"><span class="ic" aria-hidden="true">${st.icon || '🌱'}</span><div><h3>${esc(st.name)}<span class="tag">${st.tag}</span></h3><small>${esc(st.blurb)}</small></div><span class="bloom" title="${stationStars(s, st)} of ${stationMax(s, st)} stars">${BLOOM[growth(s, st)]}</span></div>
+      <div class="lvls">${L.map((lv, i) => { const k = lkey(s, st, i), on = unlocked(s, st, i), n = starsOf(k);
+        return `<button class="lvl" data-act="start" data-s="${s.id}" data-st="${st.id}" data-l="${i}" ${on ? '' : 'disabled'}><span>${on ? '' : '🔒 '}${esc(lv.name)}<small>${esc(lv.hint || '')}${S.best[k] != null ? ' · best ' + S.best[k] + '%' : ''}</small></span><span class="st" aria-label="${n} stars">${'★'.repeat(n)}${'☆'.repeat(3 - n)}</span></button>`; }).join('')}</div></section>`; }).join('')}</div>`;
+}
+
+/* ---------- sessions ---------- */
+let G = null; // the running set
+function startSet(o) { // o: {title, qs, key, sid, mode, minutes}
+  G = Object.assign({ i: 0, got: 0, total: 0, log: [], qrec: [], t0: Date.now(), started: new Date().toISOString(), qt: Date.now(), mode: 'practice', picked: null, done: false, saved: false }, o);
+  G.total = G.qs.reduce((n, q) => n + q.marks, 0);
+  if (G.minutes) { G.deadline = Date.now() + G.minutes * 60000; clearInterval(G.tick); G.tick = setInterval(tick, 250); }
+  history.replaceState(null, '', location.pathname + location.search + '#play'); renderQ();
+}
+function tick() { if (!G || !G.deadline) return; const left = Math.max(0, G.deadline - Date.now()); const el = $('#clock'); if (el) el.textContent = fmtClock(left); if (left <= 0) { clearInterval(G.tick); finish(true); } }
+const fmtClock = ms => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function renderQ() {
+  const q = G.qs[G.i]; G.picked = null; G.state = 'ask'; G.qt = Date.now();
+  const short = q.t === 'mcq' && q.choices.every(c => strip(c).length <= 14);
+  const huge = q.t === 'mcq' && (q.choiceBig || q.choices.every(c => strip(c).length <= 2));
+  const input = q.t === 'mcq' ? `<div class="choices ${huge ? 'marks4' : short ? 'grid short' : ''}">${q.choices.map((c, k) => `<button class="choice ${huge ? 'huge' : ''}" data-act="pick" data-k="${k}"><span class="k">${k + 1}</span><span>${c}</span></button>`).join('')}</div>`
+    : q.t === 'num' ? `<div class="ans">${q.unitBefore ? `<span class="u">${esc(q.unit)}</span>` : ''}<input id="inp" autocomplete="off" inputmode="${/\./.test(String(q.a)) || q.unit === '$' ? 'decimal' : 'numeric'}" placeholder="?" aria-label="Answer">${!q.unitBefore && q.unit ? `<span class="u">${esc(q.unit)}</span>` : ''}</div>`
+    : `<div class="ans"><input id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Answer" placeholder="Type here"></div>`;
+  const sprint = G.mode === 'sprint';
+  app.innerHTML = `<div class="play ${q.ctx ? 'two' : ''} c-${G.sid}">${q.ctx ? `<div class="ctx">${q.ctx}<p><button class="btn sm" data-act="saystory">🔊 Read the story to me</button></p></div>` : ''}
+  <div class="qcard"><div class="qhead"><span>${esc(G.title)}</span><span>${G.deadline ? `<span class="timer" id="clock">${fmtClock(G.deadline - Date.now())}</span> · ${G.got} right` : `${G.i + 1} of ${G.qs.length}`}</span></div>
+  ${sprint ? '' : `<div class="prog"><i style="width:${G.i / G.qs.length * 100}%"></i></div>`}
+  ${q.fig ? `<div class="qfig">${q.fig}</div>` : ''}
+  <div class="qtop"><div class="qp">${pretty(q.p)}</div><button class="say" data-act="say" aria-label="Read it to me" title="Read it to me">🔊</button></div>${input}
+  <div id="fb" aria-live="polite"></div>
+  <div class="row" style="margin-top:14px" id="acts"><button class="btn main" data-act="check">Check</button><button class="btn" data-act="quit">${sprint ? 'Stop' : 'Stop for now'}</button></div></div></div>`;
+  const inp = $('#inp'); if (inp && (matchMedia('(pointer:fine)').matches || sprint)) inp.focus();
+  if ((S.autoRead && !sprint) || q.autoSay) setTimeout(() => { if (G && G.qs[G.i] === q && G.state === 'ask') speak(qSpeech(q), $('.say')); }, 250);
+}
+const norm = s => String(s).toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?]+$/, '').trim();
+function parseNum(raw) {
+  const s = String(raw).replace(/[$,¢]/g, '').replace(/[a-zA-Z]+\.?/g, ' ').trim();
+  let m = s.match(/^(\d+)\s*\/\s*(\d+)$/); if (m) return { v: +m[1] / +m[2] };
+  m = s.match(/^-?\d*\.?\d+$/); if (m) return { v: parseFloat(s) };
+  return null;
+}
+function judge(q, val) {
+  if (q.t === 'mcq') return { ok: val === q.ans };
+  if (q.t === 'num') { const p = parseNum(val); if (!p) return { ok: false, why: 'Type just the number.' }; return { ok: Math.abs(p.v - q.a) <= (q.tol || 1e-6) + 1e-9 }; }
+  if (q.t === 'text') return { ok: q.accept.some(a => norm(a) === norm(val)) };
+  return { ok: null };
+}
+const PRAISE = ['Well done!', 'Yes, that\'s right!', 'Super!', 'You got it!', 'Brilliant!', 'Great thinking!', 'Spot on!'];
+const KIND = ['Good try!', 'Nice try!', 'Almost!', 'Not this time.'];
+function check() {
+  const q = G.qs[G.i]; if (G.state !== 'ask') return next();
+  let val; if (q.t === 'mcq') { if (G.picked == null) return toast('Tap an answer first.'); val = G.picked; } else { val = ($('#inp').value || '').trim(); if (!val) return toast('Type an answer first.'); }
+  const secs = (Date.now() - G.qt) / 1000; const fb = $('#fb'); G.state = 'shown';
+  const j = judge(q, val); const right = q.t === 'mcq' ? q.choices[q.ans] : q.t === 'num' ? pretty(q.as) : esc(q.accept[0]);
+  if (q.t === 'mcq') app.querySelectorAll('.choice').forEach((b, k) => { b.disabled = true; if (k === q.ans) b.classList.add('right'); else if (k === val) b.classList.add('wrong'); });
+  else $('#inp').readOnly = true;
+  record(q, j.ok, j.ok ? q.marks : 0, secs, val, j.why);
+  if (TTS) speechSynthesis.cancel();
+  if (G.mode === 'sprint' && j.ok) { fb.innerHTML = `<div class="fb ok"><b>✓ ${pick(PRAISE)}</b></div>`; setTimeout(() => { if (G && G.state === 'shown' && !G.done) next(); }, 500); return; }
+  fb.innerHTML = `<div class="fb ${j.ok ? 'ok' : 'no'}"><b>${j.ok ? '✓ ' + pick(PRAISE) : (j.why || pick(KIND))}</b>${j.ok ? '' : ` The answer is <b>${right}</b>.`}${q.ex ? `<div class="ex">${pretty(q.ex)}</div>` : ''}</div>`;
+  $('#acts').innerHTML = `<button class="btn main" data-act="next">${G.i + 1 < G.qs.length ? 'Next' : 'See my stars'}</button>`;
+  if (S.autoRead && !j.ok && q.ex) speak(sayable(q.ex));
+}
+const ansText = q => q.t === 'mcq' ? strip(q.choices[q.ans]) : q.t === 'num' ? q.as : q.accept[0];
+function record(q, ok, marks, secs, val, why) {
+  G.got += marks; G.log.push({ q, ok, marks, val });
+  const k = G.statKey || q.sk;
+  G.qrec.push(Object.assign({ n: G.qrec.length + 1, kind: q.t, type: window.KQData.info(k).name || '', prompt: strip(q.p).slice(0, 300), answer: ansText(q),
+    given: val == null ? '' : q.t === 'mcq' ? strip(q.choices[val]) : String(val).slice(0, 200), correct: !!ok, marks, outOf: q.marks, seconds: Math.round(Math.min(secs, 600) * 10) / 10, topic: k || '' }, why ? { why } : {}));
+  if (k) { const x = S.stats[k] = S.stats[k] || { n: 0, r: 0, secs: 0 }; x.n++; if (ok) x.r++; x.secs += Math.min(secs, 600); }
+  const dd = day(); dd.secs += Math.min(secs, 600); dd.marks += marks; dd.total += q.marks; S.xp += marks * 10;
+  const id = q.id || q.p;
+  if (G.mode === 'fix') { const r = S.review.find(x => (x.q.id || x.q.p) === id); if (r) { if (ok) { r.ok++; if (r.ok >= 2) S.review = S.review.filter(x => x !== r); } else r.ok = 0; } }
+  else if (!ok && G.mode !== 'sprint') { if (!S.review.some(x => (x.q.id || x.q.p) === id)) { S.review.unshift({ q: Object.assign({}, q, { sk: k }), ok: 0, at: Date.now() }); S.review = S.review.slice(0, 60); } }
+  save(); chips();
+}
+function saveSession(completed, stars) {
+  if (!G || G.saved || !G.qrec.length) return; G.saved = true;
+  const now = new Date(), id = now.toISOString().replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 6);
+  const topic = G.key ? `${G.sid}.${G.key.split('.')[1]}` : G.mode === 'sprint' ? `paper.${G.paper}` : G.mode;
+  const right = G.qrec.filter(q => q.correct).length;
+  const s = { v: 1, id, player: window.KQSync.PLAYER, topic, level: G.key ? +G.key.split('.')[2] + 1 : 0, levelTitle: G.title, mode: G.mode, startedAt: G.started, endedAt: now.toISOString(), completed: !!completed,
+    correct: right, total: G.mode === 'sprint' ? G.qrec.length : G.qs.length, marks: G.got, outOf: completed && G.mode !== 'sprint' ? G.total : G.qrec.reduce((a, q) => a + q.outOf, 0), stars: completed && G.key ? stars : 0, seconds: Math.round(G.qrec.reduce((a, q) => a + q.seconds, 0)), questions: G.qrec };
+  if (G.minutes) s.minutesAllowed = G.minutes;
+  try { window.KQData.save(s); } catch (e) { /* saving is best effort */ }
+}
+function next() { if (!G) return; if (G.i + 1 < G.qs.length) { G.i++; renderQ(); } else finish(false); }
+function finish(timeUp) {
+  clearInterval(G.tick); if (G.done) return; G.done = true; if (TTS) speechSynthesis.cancel();
+  const sprint = G.mode === 'sprint';
+  const outOf = sprint ? G.log.length : G.total;
+  const pct = outOf ? Math.round(G.got / outOf * 100) : 0; const stars = pct >= 90 ? 3 : pct >= 75 ? 2 : pct >= 60 ? 1 : 0;
+  const dd = day(); dd.sets++;
+  let grew = false, newBest = false;
+  if (G.key) { const before = growth(sub(G.sid), sub(G.sid).stations.find(x => x.id === G.key.split('.')[1])); if (stars > starsOf(G.key)) S.stars[G.key] = stars; if (S.best[G.key] == null || pct > S.best[G.key]) S.best[G.key] = pct; grew = growth(sub(G.sid), sub(G.sid).stations.find(x => x.id === G.key.split('.')[1])) > before; }
+  if (sprint) { const b = S.sprint[G.paper] || 0; if (G.got > b) { S.sprint[G.paper] = G.got; newBest = b > 0 || G.got > 0; } }
+  S.hist.unshift({ at: Date.now(), title: G.title, got: G.got, total: outOf, mode: G.mode, secs: Math.round((Date.now() - G.t0) / 1000) }); S.hist = S.hist.slice(0, 60);
+  save(); chips(); saveSession(true, stars);
+  const missed = G.log.filter(x => !x.ok);
+  const s = sub(G.sid); let nextBtn = '';
+  if (G.key) { const [sid, stid, li] = G.key.split('.'); const st = s.stations.find(x => x.id === stid); const L = levelsOf(s, st);
+    if (+li + 1 < L.length && unlocked(s, st, +li + 1)) nextBtn = `<button class="btn" data-act="start" data-s="${sid}" data-st="${stid}" data-l="${+li + 1}">Next level: ${esc(L[+li + 1].name)}</button>`; }
+  const msg = sprint ? (newBest ? 'That is your best score yet!' : 'Have another go and try to beat it.') : pct >= 90 ? 'Amazing work, Meera!' : pct >= 75 ? 'Great job!' : pct >= 60 ? 'You earned a star. Keep going!' : 'Good practice! Look at the ones below, then try again.';
+  const cheer = sprint ? (newBest ? '🏆' : '⏱️') : pct >= 90 ? '🌟' : pct >= 75 ? '🎉' : pct >= 60 ? '🌱' : '💪';
+  app.innerHTML = `<div class="qcard c-${G.sid}" style="text-align:center"><div class="cheer" aria-hidden="true">${cheer}</div>${timeUp ? '<p><b>Time is up!</b></p>' : ''}<p class="muted">${esc(G.title)}</p><div class="big">${G.got}${sprint ? ' right' : '/' + G.total}</div>${sprint ? `<p>Best: ${S.sprint[G.paper] || 0}</p>` : `<div class="starsbig" aria-label="${stars} stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>`}<p>${msg}${grew ? ' Your flower grew! 🌷' : ''}</p>
+  <div class="row" style="justify-content:center"><button class="btn main" data-act="again">${sprint ? 'Go again' : 'Try a new set'}</button>${nextBtn}<a class="btn" href="#${sprint ? 'clock' : G.mode === 'practice' ? G.sid : 'home'}">Back</a></div></div>
+  ${missed.length ? `<h2>Look again (${missed.length})</h2>${missed.map(x => `<details><summary>${esc(strip(x.q.p).slice(0, 100))}</summary>${x.q.fig ? `<div class="qfig">${x.q.fig}</div>` : ''}<p>${pretty(x.q.p)}</p><p>You said: <b>${x.q.t === 'mcq' ? (x.val != null ? x.q.choices[x.val] : '–') : esc(x.val || '–')}</b></p><p>Answer: <b>${x.q.t === 'mcq' ? x.q.choices[x.q.ans] : x.q.t === 'num' ? pretty(x.q.as) : esc(x.q.accept[0])}</b></p>${x.q.ex ? `<p>${pretty(x.q.ex)}</p>` : ''}</details>`).join('')}${sprint ? '' : '<p class="muted">These go on your Fix-it list. Get each one right twice to clear it.</p>'}` : ''}`;
+}
+
+/* ---------- launching sets ---------- */
+function startLevel(sid, stid, li) {
+  const s = sub(sid), st = s.stations.find(x => x.id === stid), L = levelsOf(s, st)[li];
+  const qs = L.make().map(q => Object.assign(q, { sk: `${sid}.${stid}` }));
+  startSet({ title: `${st.name} · ${L.name}`, qs, key: lkey(s, st, li), sid, statKey: `${sid}.${stid}` });
+}
+function weakest(n) { const all = []; SUBJ.forEach(s => s.stations.forEach(st => { const a = acc(`${s.id}.${st.id}`); all.push({ s, st, a: a == null ? 0.7 : a }); }));
+  return shuffle(all).sort((x, y) => x.a - y.a).slice(0, n); }
+function dailyMix() {
+  const qs = shuffle(S.review).slice(0, 3).map(r => Object.assign({}, r.q));
+  for (const w of weakest(14)) { if (qs.length >= 10) break; const L = levelsOf(w.s, w.st); const lv = L[Math.min(L.length - 1, starsOf(lkey(w.s, w.st, 0)) ? 1 : 0)]; const got = lv.make().filter(q => !q.ctx && !q.autoSay); if (!got.length) continue; const q = pick(got); q.sk = `${w.s.id}.${w.st.id}`; qs.push(q); }
+  startSet({ title: "Today's mix", qs: shuffle(qs).slice(0, 10), mode: 'mix', sid: 'mix' });
+}
+function fixList() { if (!S.review.length) return; const qs = S.review.slice(0, 10).map(r => Object.assign({}, r.q)); startSet({ title: 'Fix-it list', qs, mode: 'fix', sid: 'mix' }); }
+
+/* ---------- Beat the clock ---------- */
+const numQ = (p, a, ex) => ({ t: 'num', p, a, as: String(a), ex, marks: 1, unit: '' });
+const SPRINTS = [
+  { id: 'bonds', sid: 'maths', icon: '🔟', name: 'Number bonds to 10 and 20', info: '2 minutes · how many can you get right?', minutes: 2,
+    make: () => Array.from({ length: 60 }, () => { const to = pick([10, 10, 20]), a = R(1, to - 1), b = to - a, t = R(1, 3);
+      return t === 1 ? numQ(`${a} + ? = ${to}`, b, `${a} and ${b} make ${to}.`) : t === 2 ? numQ(`${to} − ${a} = ?`, b, `${a} and ${b} make ${to}.`) : numQ(`${a} + ${b} = ?`, to, `${a} and ${b} make ${to}.`); }) },
+  { id: 't2510', sid: 'maths', icon: '✖️', name: 'Times tables: 2, 5 and 10', info: '2 minutes · times and divide', minutes: 2,
+    make: () => Array.from({ length: 60 }, () => { const t = pick([2, 5, 10]), n = R(1, 10), div = Math.random() < 0.3;
+      return div ? numQ(`${t * n} ÷ ${t} = ?`, n, `${t} × ${n} = ${t * n}, so ${t * n} ÷ ${t} = ${n}.`) : Math.random() < 0.5 ? numQ(`${t} × ${n} = ?`, t * n, `${n} groups of ${t} make ${t * n}.`) : numQ(`${n} × ${t} = ?`, t * n, `${n} groups of ${t} make ${t * n}.`); }) },
+  { id: 't34', sid: 'maths', icon: '🔢', name: 'Times tables: 3 and 4', info: '2 minutes · times and divide', minutes: 2,
+    make: () => Array.from({ length: 60 }, () => { const t = pick([3, 4]), n = R(1, 10), div = Math.random() < 0.3;
+      return div ? numQ(`${t * n} ÷ ${t} = ?`, n, `${t} × ${n} = ${t * n}, so ${t * n} ÷ ${t} = ${n}.`) : numQ(`${t} × ${n} = ?`, t * n, `Count in ${t}s ${n} times: ${t * n}.`); }) },
+  { id: 'addsub', sid: 'maths', icon: '➕', name: 'Add and take away within 100', info: '2 minutes · tens and ones', minutes: 2,
+    make: () => Array.from({ length: 60 }, () => { const a = R(10, 89), add = Math.random() < 0.5; if (add) { const b = R(1, 99 - a); return numQ(`${a} + ${b} = ?`, a + b, `${a} + ${b} = ${a + b}.`); } const b = R(1, a - 1); return numQ(`${a} − ${b} = ?`, a - b, `${a} − ${b} = ${a - b}.`); }) }
+];
+function clockPage() {
+  app.innerHTML = `<h1>⏱️ Beat the clock</h1><p class="note">You have 2 minutes. Answer as many as you can. Right answers jump straight to the next one. Try to beat your best score!</p>
+  <div class="grid2">${SPRINTS.map(p => `<div class="sbox c-${p.sid}"><span class="em" aria-hidden="true">${p.icon}</span><h3>${p.name}</h3><p><small>${p.info}</small></p><p><b>Best: ${S.sprint[p.id] || 0}</b></p><button class="btn main" data-act="sprint" data-p="${p.id}">Start</button></div>`).join('')}</div>`;
+}
+function startSprint(id) { const p = SPRINTS.find(x => x.id === id); startSet({ title: p.name, qs: p.make(), mode: 'sprint', sid: p.sid, minutes: p.minutes, paper: id, statKey: '' }); }
+
+/* ---------- progress ---------- */
+function progress() {
+  const rows = s => s.stations.map(st => { const a = acc(`${s.id}.${st.id}`), x = S.stats[`${s.id}.${st.id}`]; return `<div class="brow c-${s.id}"><span>${BLOOM[growth(s, st)]} ${esc(st.name)}</span><span class="t"><i style="width:${a == null ? 0 : Math.round(a * 100)}%"></i></span><span class="v">${a == null ? '–' : Math.round(a * 100) + '%'}</span></div>`; }).join('');
+  const weak = []; SUBJ.forEach(s => s.stations.forEach(st => { const x = S.stats[`${s.id}.${st.id}`]; if (x && x.n >= 5) weak.push({ s, st, a: x.r / x.n }); }));
+  weak.sort((a, b) => a.a - b.a);
+  const last7 = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const k = dkey(d); return { d, m: Math.round(((S.days[k] || {}).secs || 0) / 60) }; });
+  const maxm = Math.max(S.goal, ...last7.map(x => x.m));
+  app.innerHTML = `<h1>⭐ My stars</h1>
+  <div class="stats" style="max-width:640px"><div class="stat"><b>${totalStars()}</b><span>stars</span></div><div class="stat"><b>${SUBJ.reduce((n, s) => n + s.stations.filter(st => growth(s, st) === 3).length, 0)}</b><span>flowers in full bloom</span></div><div class="stat"><b>${S.hist.length}</b><span>sets finished</span></div></div>
+  <h2>Last 7 days</h2><div class="bars">${last7.map(x => `<div class="brow c-english"><span>${x.d.toLocaleDateString('en-SG', { weekday: 'short', day: 'numeric', month: 'short' })}</span><span class="t"><i style="width:${Math.round(x.m / maxm * 100)}%"></i></span><span class="v">${x.m} min</span></div>`).join('')}</div>
+  <h2>Practise next</h2>${weak.length ? `<p class="row">${weak.slice(0, 3).map(w => `<button class="btn sm" data-act="start" data-s="${w.s.id}" data-st="${w.st.id}" data-l="0">${esc(w.s.name)}: ${esc(w.st.name)}</button>`).join(' ')}</p>` : '<p class="muted">After 5 answers in a topic, the ones to practise show up here.</p>'}
+  ${SUBJ.map(s => `<h2>${s.icon} ${s.name}</h2><div class="bars">${rows(s)}</div>`).join('')}
+  <h2>⏱️ Beat the clock bests</h2><p>${SPRINTS.map(p => `${p.name}: <b>${S.sprint[p.id] || 0}</b>`).join(' · ')}</p>`;
+}
+
+/* ---------- grown-ups: PIN, report and settings ---------- */
+function modal(html) { const w = document.createElement('div'); w.className = 'modal'; w.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; document.body.appendChild(w); w.addEventListener('click', e => { if (e.target === w) w.remove(); }); return w; }
+function pinDialog(mode, onOk) {
+  const D = window.KQData, setting = mode === 'set';
+  const w = modal(`<h2>${setting ? 'Set a parent PIN' : 'Parent PIN'}</h2><p>${setting ? 'Choose 4 to 8 digits. You need it for the parent report, settings and dashboard on this device.' : 'Enter the parent PIN.'}</p>
+    <input id="pin1" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" aria-label="PIN">${setting ? '<input id="pin2" class="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Type it again" aria-label="Type the PIN again">' : ''}
+    <p class="err" id="pin-err" hidden></p><div class="row" style="justify-content:flex-end"><button class="btn" type="button" id="pin-cancel">Cancel</button><button class="btn main" type="button" id="pin-ok">${setting ? 'Save PIN' : 'Unlock'}</button></div>`);
+  const q = x => w.querySelector(x), err = q('#pin-err');
+  const fail = m => { err.textContent = m; err.hidden = false; q('#pin1').value = ''; if (q('#pin2')) q('#pin2').value = ''; q('#pin1').focus(); };
+  const ok = () => { const a = q('#pin1').value.trim();
+    if (setting) { if (!/^\d{4,8}$/.test(a)) return fail('Use 4 to 8 digits.'); if (a !== q('#pin2').value.trim()) return fail('The two PINs do not match.'); D.setPin(D.pinHash(a)); }
+    else if (D.pinHash(a) !== D.pinSet()) return fail('That PIN is not right.');
+    D.unlock(); w.remove(); onOk(); };
+  q('#pin-ok').addEventListener('click', ok); q('#pin-cancel').addEventListener('click', () => w.remove());
+  w.querySelectorAll('.pin').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } }));
+  q('#pin1').focus();
+}
+function parentGate(onOk) { const D = window.KQData; if (D.unlocked() && D.pinSet()) return onOk(); pinDialog(D.pinSet() ? 'enter' : 'set', onOk); }
+const fmtSecs = s => s >= 60 ? `${Math.round(s / 60)} min` : `${Math.round(s)} s`;
+function parentPage(tab) {
+  if (!window.KQData.unlocked()) { app.innerHTML = '<h1>Grown-ups</h1><p><button class="btn main" data-act="parent">Enter the parent PIN</button></p>'; return parentGate(() => parentPage(tab)); }
+  app.innerHTML = `<h1>Grown-ups</h1><div class="ptabs" role="tablist"><button class="${tab === 'report' ? 'on' : ''}" data-act="ptab" data-t="report">Report</button><button class="${tab === 'settings' ? 'on' : ''}" data-act="ptab" data-t="settings">Settings</button></div><div id="pp"></div>`;
+  const el = $('#pp'), D = window.KQData, c = window.KQSync.config();
+  if (tab === 'report') {
+    el.innerHTML = '<p class="muted">Loading the progress log…</p>';
+    D.all().then(({ sessions, note }) => {
+      if (!document.body.contains(el)) return;
+      const a = D.analyse(sessions, '30'), A = D.analyse(sessions, 'all');
+      const mins = Math.round(a.dayRows.reduce((x, d) => x + d.secs, 0) / 60), q = a.Q.length;
+      const mk = A.Q.reduce((x, y) => x + (y.marks || 0), 0), out = A.Q.reduce((x, y) => x + (y.outOf || 0), 0);
+      const sumRow = sbj => { let reached = 0, stars = 0, max = 0; sbj.stations.forEach(st => { max += stationMax(sbj, st); const g = stationStars(sbj, st); stars += g; if (g) reached++; }); const sa = A.stations.filter(x => x.topic.startsWith(sbj.id + '.')); const m = sa.reduce((x, y) => x + y.marks, 0), o = sa.reduce((x, y) => x + y.outOf, 0);
+        return `<tr><td>${sbj.name}</td><td class="n">${reached}/${sbj.stations.length}</td><td class="n">${stars}/${max}</td><td class="n">${o ? Math.round(m / o * 100) + '%' : '–'}</td></tr>`; };
+      const pend = window.KQSync.pending();
+      el.innerHTML = `<div class="stats"><div class="stat"><b>${mins}</b><span>minutes, last 30 days</span></div><div class="stat"><b>${q}</b><span>questions, last 30 days</span></div><div class="stat"><b>${out ? Math.round(mk / out * 100) + '%' : '–'}</b><span>right, all time</span></div></div>
+        <p><a class="btn main" href="admin.html">Open the full progress dashboard</a></p>
+        <div class="panel"><h2>Subjects</h2><div class="tablewrap"><table class="rep"><tr><th>Subject</th><th class="n">Topics started</th><th class="n">Stars</th><th class="n">Right</th></tr>${SUBJ.map(sumRow).join('')}</table></div></div>
+        <div class="grid2"><div class="panel"><h2>Work on next</h2>${A.workOn.length ? `<ul>${A.workOn.slice(0, 6).map(g => `<li>${esc(D.info(g.topic).sub)}: ${esc(D.info(g.topic).name)}, ${g.acc}% right over ${g.n} questions</li>`).join('')}</ul>` : '<p class="muted">Nothing under 70% yet (a topic shows here after 5 questions).</p>'}</div>
+        <div class="panel"><h2>Going well</h2>${A.strong.length ? `<ul>${A.strong.slice(0, 6).map(g => `<li>${esc(D.info(g.topic).sub)}: ${esc(D.info(g.topic).name)}, ${g.acc}%</li>`).join('')}</ul>` : '<p class="muted">Topics at 85% or more over 8 questions show here.</p>'}</div></div>
+        <div class="panel"><h2>Recent sets</h2>${A.S.length ? `<div class="tablewrap"><table class="rep"><tr><th>When</th><th>Set</th><th class="n">Right</th><th class="n">Time</th></tr>${A.S.slice(-12).reverse().map(s => `<tr><td>${new Date(s.startedAt).toLocaleString('en-SG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</td><td>${esc(s.levelTitle)}${s.completed ? '' : ' <small>(stopped)</small>'}</td><td class="n">${s.marks}/${s.outOf}</td><td class="n">${fmtSecs(s.seconds)}</td></tr>`).join('')}</table></div>` : '<p class="muted">Nothing yet.</p>'}</div>
+        <p class="muted"><small>${note ? note + ' ' : ''}${pend ? `${pend} set(s) on this device are still waiting to upload. ` : ''}${!c.token ? 'Saving to the online log is not set up on this device yet (Settings).' : ''}</small></p>`;
+    });
+  } else {
+    const L = window.KQSync.lastLog();
+    el.innerHTML = `<div class="grid2"><div class="panel"><h2>Goal and reading aloud</h2>
+        <label for="goal"><b>Daily goal</b></label><select id="goal" class="txt">${[10, 15, 20, 30].map(m => `<option ${S.goal === m ? 'selected' : ''} value="${m}">${m} minutes</option>`).join('')}</select>
+        <label class="check"><input type="checkbox" id="autor" ${S.autoRead ? 'checked' : ''}> <span>Read every question aloud</span></label>
+        <label for="rate"><b>Reading speed</b></label><select id="rate" class="txt">${[[0.75, 'Slow'], [0.9, 'Gentle'], [1, 'Normal']].map(([v, t]) => `<option ${S.rate === v ? 'selected' : ''} value="${v}">${t}</option>`).join('')}</select>
+        <p><small>${TTS ? `Voice: ${esc(VOICE ? VOICE.name + ' (' + VOICE.lang + ')' : 'the browser default')}.` : 'This browser cannot read aloud.'} <button class="linkbtn" data-act="testvoice">Try it</button></small></p></div>
+      <div class="panel"><h2>Codes</h2><p><small>The parent PIN opens this page and the dashboard on this device. It keeps a child out; it is not real security.</small></p><div class="row"><button class="btn sm" data-act="pchange">Change parent PIN</button></div><p class="msg" id="pmsg" aria-live="polite"></p></div></div>
+      <div class="panel"><h2>Save progress online</h2>
+        <p><small>Each finished set is saved as a small file in <b>${esc(c.repo)}</b> under the code <b>${window.KQSync.PLAYER}</b> (no names), next to Viraj's, Vihaan's and Kabir's. The report and dashboard read it on any device; saving needs an access token, entered here once on Meera's device. Use a fine-grained token with access to that repo only and Contents set to Read and write. It stays in this device's storage.</small></p>
+        <label for="s-repo">Data repo</label><input id="s-repo" class="txt" value="${esc(c.repo)}" autocomplete="off">
+        <label for="s-branch">Branch</label><input id="s-branch" class="txt" value="${esc(c.branch)}" autocomplete="off">
+        <label for="s-token">Access token</label><input id="s-token" class="txt" type="password" value="${esc(c.token)}" autocomplete="off" placeholder="github_pat_…">
+        <div class="row"><button class="btn sm main" data-act="ssave">Save and test</button><button class="btn sm" data-act="sflush">Upload now</button></div>
+        <p class="msg" id="smsg" aria-live="polite"></p>
+        <p><small>${c.token ? 'Token saved on this device.' : 'No token saved on this device yet.'} ${window.KQSync.pending()} set(s) waiting to upload.${L ? ` Last upload attempt ${new Date(L.at).toLocaleString()}: ${esc(L.msg)}` : ' No uploads tried yet.'}</small></p></div>
+      <div class="panel"><h2>Backup code</h2><p><small>Stars, best scores and the Fix-it list live in this browser. To move them without the online log, copy the code here and paste it on the other device.</small></p><div class="row"><button class="btn sm" data-act="bcopy">Copy backup code</button></div><textarea id="bin" rows="3" placeholder="Paste a backup code here" style="min-height:70px;margin-top:10px"></textarea><div class="row"><button class="btn sm" data-act="brest">Restore from code</button><button class="btn sm" data-act="reset">Reset all progress</button></div></div>`;
+    $('#goal').addEventListener('change', e => { S.goal = +e.target.value; save(); chips(); toast('Saved.'); });
+    $('#autor').addEventListener('change', e => { S.autoRead = e.target.checked; save(); toast('Saved.'); });
+    $('#rate').addEventListener('change', e => { S.rate = +e.target.value; save(); toast('Saved.'); });
+  }
+}
+async function syncSave() {
+  const m = $('#smsg'); const cfg = { repo: $('#s-repo').value.trim(), branch: $('#s-branch').value.trim() || 'main', token: $('#s-token').value.trim() };
+  m.className = 'msg'; m.textContent = 'Checking…';
+  const r = await window.KQSync.test(cfg); if (r.ok) window.KQSync.setConfig(cfg);
+  m.textContent = r.ok ? r.message + ' Saved.' : r.message; m.className = 'msg ' + (r.ok ? 'good' : 'bad');
+  if (r.ok) { const f = await window.KQSync.flush(); if (f.sent) m.textContent += ` Uploaded ${f.sent} set(s).`; }
+}
+async function syncFlush() { const m = $('#smsg'); m.className = 'msg'; m.textContent = 'Uploading…'; const f = await window.KQSync.flush(); m.textContent = f.error === 'not set up' ? 'Add a token first.' : f.error ? `Couldn't upload (${f.error}). ${f.pending} waiting.` : `Uploaded ${f.sent}. Nothing waiting.`; }
+
+/* ---------- misc ---------- */
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
+async function copy(text, ok) { try { await navigator.clipboard.writeText(text); toast(ok); } catch (e) { toast('Copy was blocked here. Select the text and copy it by hand.'); } }
+let resetArmed = 0;
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act],[data-go]'); if (!b) return;
+  if (b.dataset.go) { location.hash = '#home'; return; }
+  const a = b.dataset.act, d = b.dataset;
+  if (a === 'start') startLevel(d.s, d.st, +d.l);
+  else if (a === 'pick' && G && G.state === 'ask') { G.picked = +d.k; app.querySelectorAll('.choice').forEach(x => x.classList.toggle('sel', x === b)); }
+  else if (a === 'check') check();
+  else if (a === 'next') next();
+  else if (a === 'say' && G) speak(qSpeech(G.qs[G.i]), b);
+  else if (a === 'saystory' && G) { const q = G.qs[G.i]; speak(q.readText || sayable(q.ctx), b); }
+  else if (a === 'quit') { clearInterval(G && G.tick); if (TTS) speechSynthesis.cancel(); if (G && G.mode === 'sprint' && G.log.length) finish(false); else { saveSession(false); G = null; history.back(); } }
+  else if (a === 'again') { const g = G; if (g.key) { const [sid, stid, li] = g.key.split('.'); startLevel(sid, stid, +li); } else if (g.mode === 'sprint') startSprint(g.paper); else if (g.mode === 'fix') fixList(); else dailyMix(); }
+  else if (a === 'readtoggle') { S.autoRead = !S.autoRead; save(); home(); if (S.autoRead) speak('Okay! I will read every question to you.'); }
+  else if (a === 'testvoice') speak('Hello Meera! Shall we grow some flowers today?');
+  else if (a === 'parent') { if (location.hash === '#parent') route(); else location.hash = '#parent'; }
+  else if (a === 'ptab') location.hash = d.t === 'settings' ? '#parent-settings' : '#parent';
+  else if (a === 'pchange') pinDialog('set', () => { const m = $('#pmsg'); if (m) m.textContent = 'Parent PIN changed.'; });
+  else if (a === 'ssave') syncSave();
+  else if (a === 'sflush') syncFlush();
+  else if (a === 'mix') dailyMix();
+  else if (a === 'fix') fixList();
+  else if (a === 'sprint') startSprint(d.p);
+  else if (a === 'bcopy') copy(btoa(unescape(encodeURIComponent(JSON.stringify(S)))), 'Backup code copied.');
+  else if (a === 'brest') { try { const x = JSON.parse(decodeURIComponent(escape(atob($('#bin').value.trim())))); if (!x || x.v !== 1) throw 0; S = Object.assign(blank(), x); save(); chips(); toast('Progress restored.'); parentPage('settings'); } catch (err) { toast('That code could not be read.'); } }
+  else if (a === 'reset') { if (Date.now() - resetArmed < 4000) { S = blank(); save(); chips(); toast('All progress on this device cleared.'); parentPage('settings'); } else { resetArmed = Date.now(); b.textContent = 'Tap again to confirm'; } }
+});
+document.addEventListener('keydown', e => {
+  if (!G || location.hash !== '#play') return; const q = G.qs[G.i]; if (!q) return;
+  if (q.t === 'mcq' && G.state === 'ask' && /^[1-9]$/.test(e.key) && +e.key <= q.choices.length) { const b = app.querySelectorAll('.choice')[+e.key - 1]; b && b.click(); }
+  if (e.key === 'Enter') { e.preventDefault(); if (G.state === 'ask') check(); else if (G.state === 'shown') next(); }
+});
+function route() {
+  const h = location.hash.slice(1) || 'home'; chips(); window.scrollTo(0, 0);
+  if (h === 'play') { if (G && !G.done) return renderQ(); location.hash = '#home'; return; }
+  if (G && !G.done) { clearInterval(G.tick); saveSession(false); G = null; }
+  if (TTS) speechSynthesis.cancel();
+  if (h === 'home') home(); else if (sub(h)) bedPage(h); else if (h === 'clock') clockPage(); else if (h === 'progress') progress();
+  else if (h === 'parent') parentPage('report'); else if (h === 'parent-settings') parentPage('settings'); else home();
+}
+window.addEventListener('hashchange', route);
+route();
+window.KQSync.flush().catch(() => {});
+window.KQData.all().then(({ sessions, remoteCount }) => { if (remoteCount && window.KQData.restoreInto(S, sessions)) { save(); chips(); const h = location.hash.slice(1) || 'home'; if (h === 'home' || sub(h) || h === 'progress') route(); } }).catch(() => {});
+}
+</script>
+</body>
+</html>
