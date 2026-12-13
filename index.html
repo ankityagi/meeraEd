@@ -195,6 +195,7 @@ table.rep td.n,table.rep th.n{text-align:right;font-variant-numeric:tabular-nums
 <script src="math.js"></script>
 <script src="english.js"></script>
 <script src="mq-sync.js"></script>
+<script src="tokenqr.js"></script>
 <script>
 {
 const $ = s => document.querySelector(s);
@@ -544,6 +545,7 @@ function parentPage(tab) {
         <p class="msg" id="smsg" aria-live="polite"></p>
         <p><small>${c.token ? 'Token saved on this device.' : 'No token saved on this device yet.'} ${window.KQSync.pending()} set(s) waiting to upload.${L ? ` Last upload attempt ${new Date(L.at).toLocaleString()}: ${esc(L.msg)}` : ' No uploads tried yet.'}</small></p></div>
       <div class="panel"><h2>Backup code</h2><p><small>Stars, best scores and the Fix-it list live in this browser. To move them without the online log, copy the code here and paste it on the other device.</small></p><div class="row"><button class="btn sm" data-act="bcopy">Copy backup code</button></div><textarea id="bin" rows="3" placeholder="Paste a backup code here" style="min-height:70px;margin-top:10px"></textarea><div class="row"><button class="btn sm" data-act="brest">Restore from code</button><button class="btn sm" data-act="reset">Reset all progress</button></div></div>`;
+    if (window.TokenQR) TokenQR.attach($('#s-token'), { savedToken: c.token, btnClass: 'btn sm', onToken: t => { $('#s-token').value = t; syncSave(); } });
     $('#goal').addEventListener('change', e => { S.goal = +e.target.value; save(); chips(); toast('Saved.'); });
     $('#autor').addEventListener('change', e => { S.autoRead = e.target.checked; save(); toast('Saved.'); });
     $('#rate').addEventListener('change', e => { S.rate = +e.target.value; save(); toast('Saved.'); });
